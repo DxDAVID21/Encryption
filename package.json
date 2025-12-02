@@ -1,0 +1,25 @@
+{
+  "name": "encryption",
+  "version": "1.0.0",
+  "description": "Criptografia amb JavaScript senzill",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DXDAVID21/Encryption.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DXDAVID21/Encryption/issues"
+  },
+  "homepage": "https://github.com/DXDAVID21/Encryption#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.1"
+  }
+}
