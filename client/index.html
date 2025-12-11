@@ -4,9 +4,63 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Encriptació amb WebSockets</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 </head>
 <body>
-  <h1>Encriptació</h1>
+  <div class="container">
+    <h1>Secure Chat</h1>
+    <p class="subtitle">End-to-End Encryted Chat</p>
+    <div class="chat-container">
+      <div class="users-section">
+        <h3>Online Users</h3>
+        <div id="usersList">
+          <div class="loading">Loading users...</div>
+        </div>
+        <div class="my-info">
+          <h4>Connection Info</h4>
+          <p>ID: <span id="myId">-</span></p>
+          <button id="showMyKeys" class="small-btn">Show My Keys in Console</button>
+        </div>
+      </div>
+
+      <div class="chat-section">
+        <div class="chat-header">
+          <h3>Chat with: <span id="currentChatUser">Select a user</span></h3>
+          <div class="security-status">
+            <span id="securityStatus">Message are encrypted</span>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="welcome-message">
+            <p>Welcome to the secure chat!</p>
+            <ul>
+              <li>Signed with your private key</li>
+              <li>Encrypted with recipient's public key</li>
+              <li>Verified upon receipt</li>
+            </ul>
+            <p>Select a user to start chatting.</p>
+          </div>
+        </div>
+
+        <div class="message-input">
+          <textarea 
+            name="" 
+            id="messageInput"
+            placeholder="Type your secure message here..."
+            disabled
+          ></textarea>
+          <div class="input-actions">
+            <button id="sendButton" disabled>Send Encrypted Message</button>
+            <button id="clearChat" class="secondary-btn">Clear Chat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
   <script src="/socket.io/socket.io.js"></script>
   <script src="crypto.js"></script>
 </body>
